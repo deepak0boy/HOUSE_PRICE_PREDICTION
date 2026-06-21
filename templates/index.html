@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bengaluru House Price Prediction</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #f4f4f4; 
+            padding: 50px;
+            text-align: center;
+        }
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 350px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        input, select, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+    <h2>🏙️ Bengalore House Price Prediction</h2>
+    <form action="/predict" method="post">
+        <select name="location" required>
+            <option value="" disabled selected>Select Location</option>
+            {% for loc in locations %}
+                <option value="{{ loc }}">{{ loc }}</option>
+            {% endfor %}
+        </select>
+        <input type="number" step="any" name="sqft" placeholder="Enter Total Square Feet" required>
+        <input type="number" name="bath" placeholder="Enter Number of Bathrooms" required>
+        <input type="number" name="bhk" placeholder="Enter Number of BHKs" required>
+        <button type="submit">Predict Price</button>
+    </form>
+    {% if prediction_text %}
+        <h3 style="color: green; margin-top: 20px;">{{ prediction_text }}</h3>
+    {% endif %}
+</body>
+</html>
